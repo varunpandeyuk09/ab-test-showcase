@@ -11,6 +11,53 @@ const SHOW_STATUS_BADGES = false;
 
 const TESTS = [
   {
+    name: "The Ice Cream Farm | Complete Redesign",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "Redesign of the Ice Cream Farm website to improve user experience and increase conversions.",
+    images: {
+      variation: "assets/theicecreamfarmcompleteredesign.webp",
+      figma: "assets/theicecreamfarmcompleteredesignfigma.png"
+    }
+  },
+   {
+    name: "Listing Quick A2C",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "Add a quick add to cart button to the listing page to improve conversion rates.",
+    images: {
+      control: "assets/quicka2ccontrol.png",
+      variation: "assets/quicka2c.png",
+      figma: "assets/quicka2figma.png"
+    }
+  },
+  {
+    name: "Homepage Redesign",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: " Reskin the home page to match the designs in the figma",
+    images: {
+      control: "assets/homepageredesigncontrol.png",
+      variation: "assets/homepageredesigntreatment.png",
+      figma: "assets/homepageredsignfigma.png"
+    }
+  },
+  {
+    name: "FOL 7.10 Course Page | Banner Key Stats",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "Add a banner to the course page that shows key stats about the course.",
+    images: {
+      control: "assets/updatecoursepagestatescontrol.png",
+      variation: "assets/updatecoursepagestates.png",
+      figma: "assets/updatecoursepagestatesfigma.png"
+    }
+  },
+  {
     name: "Test: 15.02 - Steps to Complete Purchase",
     client: "",
     date: "",
@@ -45,5 +92,5 @@ const TESTS = [
       variation: "assets/dublinmathas_postpurchaseoffertreatment.png",
       figma: "assets/dublinmaths_postpurchaseofferfigma.png"
     }
-  }
+  },
 ];

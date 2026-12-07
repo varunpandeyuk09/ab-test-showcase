@@ -430,6 +430,10 @@ h1 {
   color: var(--accent);
 }
 
+.lightbox-nav[hidden] {
+  display: none;
+}
+
 .lightbox-close:focus-visible,
 .lightbox-nav:focus-visible {
   outline: 2px solid var(--accent);

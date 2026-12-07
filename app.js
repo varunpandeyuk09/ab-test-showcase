@@ -44,6 +44,13 @@ function imageUrlFor(test, viewKey) {
   return images[viewKey] ? images[viewKey] : buildFallbackImage(view.label);
 }
 
+/* Views that actually have an image for this test, in fixed order. */
+function availableViewsFor(test) {
+  const images = test.images || {};
+  const available = VIEWS.filter(function (view) { return Boolean(images[view.key]); });
+  return available.length ? available : VIEWS;
+}
+
 /* Turn a status label into a CSS-safe class key. */
 function statusClassFor(status) {
   const known = { live: "live", won: "won", lost: "lost", draft: "draft" };
@@ -63,7 +70,10 @@ function renderCardMarkup(test, index) {
     ? '<p class="card-desc">' + escapeHtml(test.description) + "</p>"
     : "";
 
-  const tabs = VIEWS.map(function (view, viewIndex) {
+  const views = availableViewsFor(test);
+  const initialView = views[0];
+
+  const tabs = views.map(function (view, viewIndex) {
     return (
       '<button type="button" class="view-tab' + (viewIndex === 0 ? " is-active" : "") + '" ' +
       'data-view="' + view.key + '" aria-pressed="' + (viewIndex === 0) + '">' +
@@ -75,9 +85,9 @@ function renderCardMarkup(test, index) {
   return (
     '<article class="test-card" data-test-index="' + index + '">' +
       '<div class="card-media">' +
-        '<img class="card-image" src="' + escapeHtml(imageUrlFor(test, "control")) + '" ' +
-          'alt="' + escapeHtml(test.name) + ' — Control" loading="lazy" ' +
-          'data-test-index="' + index + '" data-view="control" data-view-label="Control" />' +
+        '<img class="card-image" src="' + escapeHtml(imageUrlFor(test, initialView.key)) + '" ' +
+          'alt="' + escapeHtml(test.name) + " — " + initialView.label + '" loading="lazy" ' +
+          'data-test-index="' + index + '" data-view="' + initialView.key + '" data-view-label="' + initialView.label + '" />' +
         '<span class="card-open-hint">Click to enlarge</span>' +
       "</div>" +
       '<div class="card-body">' +
@@ -155,7 +165,8 @@ function handleGridClick(event) {
 
 function updateLightbox() {
   const test = TESTS[lightboxState.testIndex];
-  const view = VIEWS[lightboxState.viewIndex];
+  const views = lightboxState.views;
+  const view = views[lightboxState.viewIndex];
 
   const image = document.getElementById("lightbox-img");
   image.src = imageUrlFor(test, view.key);
@@ -164,15 +175,17 @@ function updateLightbox() {
 
   document.getElementById("lightbox-test").textContent = test.name;
   document.getElementById("lightbox-view").textContent =
-    view.label + " — " + (lightboxState.viewIndex + 1) + " of " + VIEWS.length;
+    view.label + " — " + (lightboxState.viewIndex + 1) + " of " + views.length;
   document.getElementById("lightbox-scroll").scrollTop = 0;
 }
 
 function openLightbox(testIndex, viewKey) {
-  const viewIndex = VIEWS.findIndex(function (view) { return view.key === viewKey; });
+  const views = availableViewsFor(TESTS[testIndex]);
+  const viewIndex = views.findIndex(function (view) { return view.key === viewKey; });
 
   lightboxState = {
     testIndex: testIndex,
+    views: views,
     viewIndex: viewIndex === -1 ? 0 : viewIndex
   };
   lastFocusedElement = document.activeElement;
@@ -180,6 +193,10 @@ function openLightbox(testIndex, viewKey) {
   const lightbox = document.getElementById("lightbox");
   lightbox.hidden = false;
   document.body.classList.add("no-scroll");
+
+  const showNav = views.length > 1;
+  document.getElementById("lightbox-prev").hidden = !showNav;
+  document.getElementById("lightbox-next").hidden = !showNav;
 
   updateLightbox();
   document.getElementById("lightbox-close").focus();
@@ -199,8 +216,8 @@ function closeLightbox() {
 
 function stepLightbox(direction) {
   if (!lightboxState) return;
-  lightboxState.viewIndex =
-    (lightboxState.viewIndex + direction + VIEWS.length) % VIEWS.length;
+  const viewCount = lightboxState.views.length;
+  lightboxState.viewIndex = (lightboxState.viewIndex + direction + viewCount) % viewCount;
   updateLightbox();
 }
 
