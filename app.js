@@ -37,17 +37,33 @@ function buildFallbackImage(label) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-/* Resolve the image URL for one view, falling back to a placeholder. */
-function imageUrlFor(test, viewKey) {
-  const view = VIEWS.find(function (item) { return item.key === viewKey; }) || VIEWS[0];
-  const images = test.images || {};
-  return images[viewKey] ? images[viewKey] : buildFallbackImage(view.label);
+/* Turn an image key into a tab label ("page1" → "Page 1"). */
+function labelForViewKey(key) {
+  const known = { control: "Control", variation: "Variation", figma: "Figma" };
+  if (known[key]) return known[key];
+
+  return String(key)
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([a-zA-Z])(\d)/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, function (char) { return char.toUpperCase(); });
 }
 
-/* Views that actually have an image for this test, in fixed order. */
+/* Resolve the image URL for one view, falling back to a placeholder. */
+function imageUrlFor(test, viewKey) {
+  const images = test.images || {};
+  return images[viewKey] ? images[viewKey] : buildFallbackImage(labelForViewKey(viewKey));
+}
+
+/* Views (key + label) that actually have an image for this test. */
 function availableViewsFor(test) {
   const images = test.images || {};
-  const available = VIEWS.filter(function (view) { return Boolean(images[view.key]); });
+  const available = Object.keys(images)
+    .filter(function (key) { return Boolean(images[key]); })
+    .map(function (key) { return { key: key, label: labelForViewKey(key) }; });
+
   return available.length ? available : VIEWS;
 }
 
@@ -128,7 +144,7 @@ function switchCardView(button) {
   const testIndex = Number(card.dataset.testIndex);
   const test = TESTS[testIndex];
   const viewKey = button.dataset.view;
-  const view = VIEWS.find(function (item) { return item.key === viewKey; });
+  const viewLabel = labelForViewKey(viewKey);
 
   card.querySelectorAll(".view-tab").forEach(function (tab) {
     const isActive = tab === button;
@@ -138,9 +154,9 @@ function switchCardView(button) {
 
   const image = card.querySelector(".card-image");
   image.src = imageUrlFor(test, viewKey);
-  image.alt = test.name + " — " + view.label;
+  image.alt = test.name + " — " + viewLabel;
   image.dataset.view = viewKey;
-  image.dataset.viewLabel = view.label;
+  image.dataset.viewLabel = viewLabel;
 
   const media = card.querySelector(".card-media");
   media.classList.remove("media-fade");

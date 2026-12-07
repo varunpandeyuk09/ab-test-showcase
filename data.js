@@ -104,4 +104,17 @@ const TESTS = [
       figma: "assets/dublinmaths_postpurchaseofferfigma.png"
     }
   },
+  {
+    name: "Shopify development 1",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "shopify development test",
+    images: {
+      page1: "assets/shopifydevpage1_2.png",
+      page2: "assets/dublinmathas_postpurchaseoffertreatment.png",
+      page3: "assets/dublinmaths_postpurchaseofferfigma.png",
+      page4:"assets/shopifydevpage1_1.png"
+    }
+  },
 ];
