@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A/B Test Showcase</title>
+  <meta name="description" content="A showcase of A/B tests — control, variation and Figma reference for each experiment." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">A/B Testing Portfolio</span>
+      <h1>A/B Test Showcase</h1>
+      <p class="subtitle">Control, variation and design reference for every experiment I have designed and built.</p>
+      <span class="test-count" id="test-count" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="test-grid" id="test-grid" aria-label="A/B tests"></section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-test" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div>
+          <p class="lightbox-test" id="lightbox-test"></p>
+          <p class="lightbox-view" id="lightbox-view"></p>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">&lsaquo;</button>
+        <div class="lightbox-scroll" id="lightbox-scroll">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
