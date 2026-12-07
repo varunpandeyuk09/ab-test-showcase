@@ -11,6 +11,17 @@ const SHOW_STATUS_BADGES = false;
 
 const TESTS = [
   {
+    name: "EB Medicine | Homepage | Multifaceted",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "Redesign of the homepage to improve user experience and increase conversions.",
+    images: {
+      variation: "assets/ebmedicinehomepage.png",
+      figma: "assets/ebmedicinehomepagefigma.png"
+    }
+  },
+  {
     name: "The Ice Cream Farm | Complete Redesign",
     client: "",
     date: "",
