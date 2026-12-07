@@ -112,9 +112,51 @@ const TESTS = [
     description: "shopify development test",
     images: {
       page1: "assets/shopifydevpage1_2.png",
-      page2: "assets/dublinmathas_postpurchaseoffertreatment.png",
-      page3: "assets/dublinmaths_postpurchaseofferfigma.png",
+      page2: "assets/shopifydevpage1_3.png",
+      page3: "assets/shopifydevpage1_4.png",
       page4:"assets/shopifydevpage1_1.png"
+    }
+  },
+
+  {
+    name: "Shopify development 2",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "shopify development test",
+    images: {
+      page1: "assets/shopifydevpage2_2.png",
+      page2: "assets/shopifydevpage2_3.png",
+      page3: "assets/shopifydevpage2_4.png",
+      page4:"assets/shopifydevpage2_1.png"
+    }
+  },
+
+  {
+    name: "Shopify development 3",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "shopify development test",
+    images: {
+      page1: "assets/shopifydevpage3_2.png",
+      page2: "assets/shopifydevpage3_3.png",
+      page3: "assets/shopifydevpage3_4.png",
+      page4:"assets/shopifydevpage3_1.png"
+    }
+  },
+
+  {
+    name: "Shopify development 4",
+    client: "",
+    date: "",
+    status: "Lost",
+    description: "shopify development test",
+    images: {
+      page1: "assets/shopifydevpage4_2.png",
+      page2: "assets/shopifydevpage4_3.png",
+      page3: "assets/shopifydevpage4_4.png",
+      page4:"assets/shopifydevpage4_1.png"
     }
   },
 ];
