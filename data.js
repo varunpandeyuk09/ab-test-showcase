@@ -27,7 +27,7 @@ const TESTS = [
     client: "",
     date: "",
     status: "Won",
-    description: "Sticky purchase bar that keeps the CTA visible while scrolling.",
+    description: " Redesign of the GDP/GDPA landing page to improve user experience and increase conversions.",
     images: {
       control: "assets/MolPageRedesigncontrol.png",
       variation: "assets/MolPageRedesignvariation.png",
